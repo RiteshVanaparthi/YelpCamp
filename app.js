@@ -120,7 +120,6 @@ app.use(
                 "data:",
                 "https://res.cloudinary.com/douqbebwk/", //SHOULD MATCH YOUR CLOUDINARY ACCOUNT! 
                 "https://images.unsplash.com/",
-                "https://tile.openstreetmap.org/",
             ],
             fontSrc: ["'self'", ...fontSrcUrls],
         },

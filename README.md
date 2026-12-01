@@ -11,10 +11,10 @@ YelpCamp is a full-stack campground discovery and review app built with Express,
 ## Features
 
 - Browse, search, and sort campground listings; the default discovery view shuffles results.
-- See location-aware photos and approximate OpenStreetMap previews for each campground.
+- See location-aware photos and lightweight, coordinate-based map sketches for each campground.
 - Register, sign in, and manage campground listings and reviews.
 - Upload campground photos to Cloudinary and geocode new listings with Mapbox.
-- View interactive Mapbox maps when a token is configured; OpenStreetMap previews work without one.
+- View interactive Mapbox maps when a token is configured; local map sketches work without one.
 - Use responsive pages with Helmet security headers, MongoDB-backed sessions, and input validation.
 - Check application/database availability at `GET /health`.
 
@@ -24,7 +24,7 @@ YelpCamp is a full-stack campground discovery and review app built with Express,
 - **Views:** EJS, EJS-Mate, Bootstrap
 - **Database and sessions:** MongoDB, Mongoose, connect-mongo
 - **Authentication:** Passport Local, passport-local-mongoose
-- **Location and maps:** Mapbox Geocoding / GL JS, OpenStreetMap tiles
+- **Location and maps:** Mapbox Geocoding / GL JS, locally generated SVG map sketches, OpenStreetMap links
 - **Image uploads:** Multer, Cloudinary
 
 ## Requirements
@@ -34,7 +34,7 @@ YelpCamp is a full-stack campground discovery and review app built with Express,
 - A Mapbox access token for creating listings and enabling interactive maps
 - Cloudinary credentials for uploading campground photos
 
-Browsing seeded listings and their approximate map previews does not require Mapbox or Cloudinary credentials.
+Browsing seeded listings and their local map sketches does not require Mapbox or Cloudinary credentials.
 
 ## Run locally
 
@@ -68,7 +68,7 @@ Browsing seeded listings and their approximate map previews does not require Map
 | `PORT` | No | HTTP port; defaults to `3000`. |
 | `DB_URL` | Yes for hosted deployments | MongoDB connection string; defaults locally to `mongodb://localhost:27017/yelp-camp`. |
 | `SECRET` | Yes in production | Strong secret used to sign sessions. The app refuses to start in production without it. |
-| `MAPBOX_TOKEN` | For geocoding and interactive maps | Mapbox access token. OpenStreetMap previews remain available without it. |
+| `MAPBOX_TOKEN` | For geocoding and interactive maps | Mapbox access token. Local schematic previews remain available without it. |
 | `CLOUDINARY_CLOUD_NAME` | For photo uploads | Cloudinary cloud name. |
 | `CLOUDINARY_KEY` | For photo uploads | Cloudinary API key. |
 | `CLOUDINARY_SECRET` | For photo uploads | Cloudinary API secret. |
@@ -122,7 +122,7 @@ On the service's first successful deploy, the configured one-time hook runs `see
 
 ## Map and image attribution
 
-Approximate map previews use OpenStreetMap tiles and include OpenStreetMap attribution. Campground photos use Unsplash-hosted images. User-uploaded images are stored in the configured Cloudinary account.
+Campground cards use lightweight illustrative SVG map sketches generated from each listing's coordinates, avoiding third-party tile requests. The **Open in OpenStreetMap** link opens the exact coordinates on OpenStreetMap. Campground photos use Unsplash-hosted images. User-uploaded images are stored in the configured Cloudinary account.
 
 ## Project layout
 
