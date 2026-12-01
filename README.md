@@ -1,7 +1,5 @@
 # YelpCamp
 
-[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/RiteshVanaparthi/YelpCamp)
-
 Discover memorable places to camp, share your own finds, and plan your next outdoor escape.
 
 YelpCamp is a full-stack campground discovery and review app built with Express, MongoDB, and server-rendered EJS. Browse a global directory, search and sort camps, view location details, and contribute listings and reviews.
