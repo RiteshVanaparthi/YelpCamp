@@ -1,0 +1,79 @@
+<% layout('layouts/boilerplate')%>
+<section class="directory">
+    <header class="directory-heading">
+        <p class="eyebrow">THE OUTDOORS, REIMAGINED</p>
+        <h1>Find your next <span>horizon.</span></h1>
+        <p class="directory-intro">One-of-a-kind places to unplug, look up, and feel a little further away.</p>
+    </header>
+
+    <form class="discovery-form" action="/campgrounds" method="GET" role="search">
+        <label class="sr-only" for="camp-search">Search by place, name, or description</label>
+        <input id="camp-search" type="search" name="search" value="<%= search %>"
+            placeholder="Try a place, a vibe, or a campground..." maxlength="100">
+        <label class="sr-only" for="camp-sort">Sort campgrounds</label>
+        <select id="camp-sort" name="sort">
+            <option value="random" <%= sort === 'random' ? 'selected' : '' %>>Surprise me</option>
+            <option value="newest" <%= sort === 'newest' ? 'selected' : '' %>>Recently added</option>
+            <option value="priceAsc" <%= sort === 'priceAsc' ? 'selected' : '' %>>Price: low to high</option>
+            <option value="priceDesc" <%= sort === 'priceDesc' ? 'selected' : '' %>>Price: high to low</option>
+            <option value="name" <%= sort === 'name' ? 'selected' : '' %>>Name: A to Z</option>
+        </select>
+        <button class="discovery-button" type="submit">Explore</button>
+    </form>
+
+    <div class="directory-meta">
+        <p><strong><%= campgrounds.length %></strong> <%= campgrounds.length === 1 ? 'destination' : 'destinations' %>
+            <%= search ? `matching "${search}"` : 'ready to discover' %></p>
+        <% if (search) { %>
+        <a href="/campgrounds">Clear search</a>
+        <% } %>
+    </div>
+
+    <% if (process.env.MAPBOX_TOKEN) { %>
+    <div id="cluster-map" aria-label="Map of campgrounds"></div>
+    <% } %>
+
+    <% if (campgrounds.length) { %>
+    <div class="campground-grid">
+        <% for (let { campground, image, mapPreview } of campgroundCards) { %>
+        <article class="campground-card">
+            <a class="campground-image" href="/campgrounds/<%= campground._id %>">
+                <img src="<%= image.url %>" alt="<%= campground.title %> near <%= campground.location %>" loading="lazy">
+                <span class="image-tag">FIELD NOTE</span>
+            </a>
+            <div class="campground-details">
+                <p class="campground-location"><span aria-hidden="true">&#8982;</span> <%= campground.location %></p>
+                <h2><a href="/campgrounds/<%= campground._id %>"><%= campground.title %></a></h2>
+                <p class="campground-description"><%= campground.description %></p>
+                <% if (mapPreview) { %>
+                <%- include('../partials/mapPreview', {
+                    mapPreview,
+                    mapLocation: campground.location,
+                    mapClass: 'campground-card-map',
+                    mapLoading: 'lazy'
+                }) %>
+                <% } %>
+                <div class="campground-card-footer">
+                    <p><strong>$<%= campground.price %></strong> <span>/ night</span></p>
+                    <a class="text-link" href="/campgrounds/<%= campground._id %>">View stay <span aria-hidden="true">&#8599;</span></a>
+                </div>
+            </div>
+        </article>
+        <% } %>
+    </div>
+    <% } else { %>
+    <div class="empty-state">
+        <span aria-hidden="true">&#10023;</span>
+        <h2>No campgrounds found</h2>
+        <p>Try another search, or clear the filters to see every destination.</p>
+        <a class="discovery-button" href="/campgrounds">Show all campgrounds</a>
+    </div>
+    <% } %>
+</section>
+<% if (process.env.MAPBOX_TOKEN) { %>
+<script>
+    const mapToken = '<%-process.env.MAPBOX_TOKEN%>';
+    const campgrounds = <%- campgroundsJson %>;
+</script>
+<script src="/javascripts/clusterMap.js"></script>
+<% } %>

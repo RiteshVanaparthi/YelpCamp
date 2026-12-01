@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101916">
+    <meta name="description" content="Discover remarkable campgrounds and find your next outdoor escape with YelpCamp.">
+    <title>YelpCamp - Find your next horizon</title>
+    <link rel="preconnect" href="https://images.unsplash.com">
+    <link rel="stylesheet" href="/stylesheets/home.css">
+</head>
+<body>
+    <div class="home-shell">
+        <header class="home-nav">
+            <a class="brand" href="/" aria-label="YelpCamp home">
+                <img src="/images/yelpcamp-logo.svg?v=2" alt="YelpCamp" width="202" height="52">
+            </a>
+            <nav aria-label="Main navigation">
+                <a class="nav-active" href="/" aria-current="page">Home</a>
+                <a href="/campgrounds">Explore</a>
+                <% if (!currentUser) { %>
+                <a href="/login">Sign in</a>
+                <a class="nav-cta" href="/register">Join the community <span aria-hidden="true">&#8599;</span></a>
+                <% } else { %>
+                <a href="/campgrounds/new">Share a place</a>
+                <a href="/logout">Sign out</a>
+                <% } %>
+            </nav>
+        </header>
+
+        <main class="hero">
+            <div class="hero-copy">
+                <p class="hero-kicker"><span></span> YOUR NEXT ESCAPE IS OUT THERE</p>
+                <h1>Trade the<br>ordinary for<br><em>the open.</em></h1>
+                <p class="hero-description">Find off-grid hideaways, wild coastlines, and campfire-worthy places shared by people who love being out there.</p>
+                <div class="hero-actions">
+                    <a class="primary-action" href="/campgrounds">Explore campgrounds <span aria-hidden="true">&#8599;</span></a>
+                    <% if (currentUser) { %>
+                    <a class="secondary-action" href="/campgrounds/new">List your campground</a>
+                    <% } else { %>
+                    <a class="secondary-action" href="/register">Become a contributor</a>
+                    <% } %>
+                </div>
+                <div class="hero-note"><span aria-hidden="true">&#10022;</span> Less scrolling. More stargazing.</div>
+            </div>
+
+            <div class="hero-visual" role="img" aria-label="A quiet campsite beneath a mountain sunset">
+                <div class="visual-orbit orbit-one"></div>
+                <div class="visual-orbit orbit-two"></div>
+                <div class="visual-caption">
+                    <span class="caption-dot"></span>
+                    <div><strong>Somewhere out there</strong><small>Waiting for your next story</small></div>
+                    <span class="caption-arrow" aria-hidden="true">&#8599;</span>
+                </div>
+                <span class="visual-coordinate">37&#176; 44' N&nbsp; / &nbsp;119&#176; 35' W</span>
+            </div>
+        </main>
+
+        <footer class="home-footer">
+            <span>Made for the ones who take the long way.</span>
+            <span>&copy; 2026 YelpCamp &mdash; Find a place. Leave it better.</span>
+        </footer>
+    </div>
+</body>
+</html>
