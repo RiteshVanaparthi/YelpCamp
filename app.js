@@ -140,7 +140,7 @@ app.get('/health', catchAsync(async (req, res) => {
         });
     }
 
-    const campgroundCount = await Campground.estimatedDocumentCount();
+    const campgroundCount = await Campground.countDocuments();
     res.json({
         status: 'ok',
         database: 'connected',
