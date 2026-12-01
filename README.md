@@ -11,8 +11,8 @@ YelpCamp is a full-stack campground discovery and review app built with Express,
 ## Features
 
 - Browse, search, and sort campground listings; the default discovery view shuffles results.
-- See each campground's location and latitude/longitude coordinates on its detail page.
-- Register, sign in, and manage campground listings and reviews.
+- View centered campground photos and details, and copy a listing's latitude/longitude coordinates.
+- Register, sign in, and manage campground listings and reviews, with review counts and a first-review prompt.
 - Upload campground photos to Cloudinary and geocode new listings with Mapbox.
 - Use responsive pages with Helmet security headers, MongoDB-backed sessions, and input validation.
 - Check application/database availability at `GET /health`.
