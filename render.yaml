@@ -6,6 +6,7 @@ services:
     buildCommand: npm ci
     startCommand: npm start
     healthCheckPath: /health
+    initialDeployHook: node seeds/seedWorldCampgrounds.js
     envVars:
       - key: NODE_ENV
         value: production

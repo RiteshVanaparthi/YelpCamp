@@ -110,9 +110,9 @@ const shuffle = items => {
 
 const sample = items => items[Math.floor(Math.random() * items.length)];
 
-const createWorldCampgrounds = () => {
+const createWorldCampgrounds = (count = addCount) => {
     const locations = shuffle([...worldLocations]);
-    return Array.from({ length: addCount }, (_, index) => {
+    return Array.from({ length: count }, (_, index) => {
         const location = locations[index % locations.length];
         const latitudeOffset = (Math.random() - 0.5) * 0.12;
         const longitudeOffset = (Math.random() - 0.5) * 0.12;
@@ -195,9 +195,13 @@ const run = async () => {
     console.log(`Removed ${result.deletedCount} random unowned demo camps and added ${addCount} world locations. Total: ${finalCount}.`);
 };
 
-run()
-    .catch(error => {
-        console.error('Unable to expand campground locations:', error);
-        process.exitCode = 1;
-    })
-    .finally(() => mongoose.disconnect());
+if (require.main === module) {
+    run()
+        .catch(error => {
+            console.error('Unable to expand campground locations:', error);
+            process.exitCode = 1;
+        })
+        .finally(() => mongoose.disconnect());
+}
+
+module.exports = { createWorldCampgrounds, seedBatch, targetTotal };
