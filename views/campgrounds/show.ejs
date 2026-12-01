@@ -29,7 +29,14 @@
                 <p class="card-text"><%= campground.description%></p>
             </div>
             <ul class="list-group list-group-flush">
-                <li class="list-group-item text-muted"><%= campground.location%></li>
+                <li class="list-group-item">
+                    <strong>Location</strong><br>
+                    <span class="text-muted"><%= campground.location %></span>
+                </li>
+                <li class="list-group-item">
+                    <strong>Coordinates (latitude, longitude)</strong><br>
+                    <span class="text-muted"><%= coordinates || 'Unavailable' %></span>
+                </li>
                 <li class="list-group-item">Submitted by <%= campground.author ? campground.author.username : 'YelpCamp community' %></li>
                 <li class="list-group-item">$<%= campground.price%>/night</li>
             </ul>
@@ -48,22 +55,6 @@
 
     </div>
     <div class="col-6">
-        <% if (process.env.MAPBOX_TOKEN) { %>
-        <div id="map" aria-label="Campground location map"></div>
-        <% } else if (mapPreview) { %>
-        <%- include('../partials/mapPreview', {
-            mapPreview,
-            mapLocation: campground.location,
-            mapClass: 'campground-detail-map',
-            mapLoading: 'eager'
-        }) %>
-        <% } else { %>
-        <div class="map-unavailable" role="status">
-            <strong>Approximate map unavailable</strong>
-            <p>This campground does not have valid location coordinates yet.</p>
-        </div>
-        <% } %>
-
         <% if(currentUser){ %>
         <h2>Leave a Review</h2>
         <form action="/campgrounds/<%=campground._id%>/reviews" method="POST" class="mb-3 validated-form" novalidate>
@@ -114,12 +105,3 @@
         <% } %>
     </div>
 </div>
-
-<% if (process.env.MAPBOX_TOKEN) { %>
-<script>
-    const mapToken = '<%-process.env.MAPBOX_TOKEN%>';
-    const campground = <%- campgroundJson %>;
-</script>
-
-<script src="/javascripts/showPageMap.js"></script>
-<% } %>

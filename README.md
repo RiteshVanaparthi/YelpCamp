@@ -4,17 +4,16 @@
 
 Discover memorable places to camp, share your own finds, and plan your next outdoor escape.
 
-YelpCamp is a full-stack campground discovery and review app built with Express, MongoDB, and server-rendered EJS. Browse a global directory, search and sort camps, view location previews, and contribute listings and reviews.
+YelpCamp is a full-stack campground discovery and review app built with Express, MongoDB, and server-rendered EJS. Browse a global directory, search and sort camps, view location details, and contribute listings and reviews.
 
 > **Sample data:** Seeded campgrounds are fictional demo listings near real destinations. They are not verified businesses, reservations, or claims of campsite availability.
 
 ## Features
 
 - Browse, search, and sort campground listings; the default discovery view shuffles results.
-- See a lightweight, coordinate-based map sketch on each campground's detail page.
+- See each campground's location and latitude/longitude coordinates on its detail page.
 - Register, sign in, and manage campground listings and reviews.
 - Upload campground photos to Cloudinary and geocode new listings with Mapbox.
-- View an interactive Mapbox map when a token is configured, or a local map sketch without one, on campground detail pages.
 - Use responsive pages with Helmet security headers, MongoDB-backed sessions, and input validation.
 - Check application/database availability at `GET /health`.
 
@@ -24,17 +23,17 @@ YelpCamp is a full-stack campground discovery and review app built with Express,
 - **Views:** EJS, EJS-Mate, Bootstrap
 - **Database and sessions:** MongoDB, Mongoose, connect-mongo
 - **Authentication:** Passport Local, passport-local-mongoose
-- **Location and maps:** Mapbox Geocoding / GL JS, locally generated SVG map sketches, OpenStreetMap links
+- **Location:** Mapbox Geocoding; campground locations and coordinates are shown as text.
 - **Image uploads:** Multer, Cloudinary
 
 ## Requirements
 
 - Node.js 18 or newer
 - MongoDB (local or hosted)
-- A Mapbox access token for creating listings and enabling interactive maps
+- A Mapbox access token for geocoding new listings
 - Cloudinary credentials for uploading campground photos
 
-Browsing seeded listings and their local map sketches does not require Mapbox or Cloudinary credentials.
+Browsing seeded listings and their location coordinates does not require Mapbox or Cloudinary credentials.
 
 ## Run locally
 
@@ -68,7 +67,7 @@ Browsing seeded listings and their local map sketches does not require Mapbox or
 | `PORT` | No | HTTP port; defaults to `3000`. |
 | `DB_URL` | Yes for hosted deployments | MongoDB connection string; defaults locally to `mongodb://localhost:27017/yelp-camp`. |
 | `SECRET` | Yes in production | Strong secret used to sign sessions. The app refuses to start in production without it. |
-| `MAPBOX_TOKEN` | For geocoding and interactive maps | Mapbox access token. Local schematic previews remain available without it. |
+| `MAPBOX_TOKEN` | For geocoding new campgrounds | Mapbox access token used by the location lookup when creating a listing. |
 | `CLOUDINARY_CLOUD_NAME` | For photo uploads | Cloudinary cloud name. |
 | `CLOUDINARY_KEY` | For photo uploads | Cloudinary API key. |
 | `CLOUDINARY_SECRET` | For photo uploads | Cloudinary API secret. |
@@ -113,7 +112,7 @@ The included [`render.yaml`](./render.yaml) configures a Render web service usin
 1. Select **Deploy to Render** above and sign in to Render.
 2. Connect this GitHub repository and provide your Atlas connection string as `DB_URL` when prompted. Render generates `SECRET`; `NODE_ENV` is set to `production`.
 3. Configure Atlas network access to allow connections from the Render service, following the current guidance from both providers.
-4. After the first deploy, add `MAPBOX_TOKEN` and the `CLOUDINARY_*` variables in Render's environment settings if you want geocoding, interactive maps, and photo uploads.
+4. After the first deploy, add `MAPBOX_TOKEN` and the `CLOUDINARY_*` variables in Render's environment settings if you want location lookup and photo uploads.
 5. Verify the deployment at `/health`; it should report a connected database.
 
 Render's [free web services](https://render.com/docs/free) spin down after 15 minutes without traffic and can take about a minute to start again. Render documents free instances as suitable for hobby projects and previews, not production applications. The app stores application data in MongoDB and uploaded photos in Cloudinary rather than relying on the web service's ephemeral local filesystem. Review [Render pricing](https://render.com/pricing) before upgrading to paid compute.
@@ -122,7 +121,7 @@ On the service's first successful deploy, the configured one-time hook runs `see
 
 ## Map and image attribution
 
-Campground detail pages use lightweight illustrative SVG map sketches generated from listing coordinates, avoiding third-party tile requests. The **Open in OpenStreetMap** link opens the exact coordinates on OpenStreetMap. Campground photos use Unsplash-hosted images. User-uploaded images are stored in the configured Cloudinary account.
+Campground detail pages display the saved location text and latitude/longitude coordinates; the app does not load embedded map tiles. Campground photos use Unsplash-hosted images. User-uploaded images are stored in the configured Cloudinary account.
 
 ## Project layout
 

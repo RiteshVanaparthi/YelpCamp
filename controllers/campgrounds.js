@@ -5,7 +5,6 @@ const geocoder = mapBoxToken ? mbxGeocoding({ accessToken: mapBoxToken }) : null
 const { cloudinary } = require("../cloudinary");
 const ExpressError = require('../utils/ExpressError');
 const getLocationImages = require('../utils/campgroundImages');
-const getMapPreview = require('../utils/mapPreview');
 
 const shuffle = items => {
     for (let index = items.length - 1; index > 0; index--) {
@@ -83,12 +82,21 @@ module.exports.showCampground = async (req, res,) => {
     const displayImages = campground.images.length
         ? campground.images
         : getLocationImages(campground.location, campground._id);
-    const campgroundJson = JSON.stringify(campground).replace(/</g, '\\u003c');
+    let coordinates = null;
+    const rawCoordinates = campground.geometry && campground.geometry.coordinates;
+    if (Array.isArray(rawCoordinates) && rawCoordinates.length >= 2) {
+        const longitude = rawCoordinates[0];
+        const latitude = rawCoordinates[1];
+        if (Number.isFinite(longitude) && Number.isFinite(latitude) &&
+            longitude >= -180 && longitude <= 180 && latitude >= -90 && latitude <= 90) {
+            coordinates = `${latitude.toFixed(5)}, ${longitude.toFixed(5)}`;
+        }
+    }
+
     res.render('campgrounds/show', {
         campground,
-        campgroundJson,
         displayImages,
-        mapPreview: getMapPreview(campground.geometry)
+        coordinates
     });
 }
 

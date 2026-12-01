@@ -170,119 +170,6 @@ main.container {
     text-decoration: none;
 }
 
-#cluster-map {
-    width: 100%;
-    height: 390px;
-    margin-bottom: 1.5rem;
-    overflow: hidden;
-    border: 1px solid var(--line);
-    border-radius: 18px;
-}
-
-#map {
-    width: 100%;
-    height: 360px;
-    margin-bottom: 1.5rem;
-    overflow: hidden;
-    border: 1px solid var(--line);
-    border-radius: 16px;
-    background: var(--panel);
-}
-
-.map-unavailable {
-    display: grid;
-    min-height: 220px;
-    align-content: center;
-    justify-items: center;
-    margin-bottom: 1.5rem;
-    padding: 1.5rem;
-    border: 1px dashed var(--line);
-    border-radius: 16px;
-    background: rgba(24, 35, 31, 0.6);
-    text-align: center;
-}
-
-.map-unavailable p {
-    margin: 0.5rem 0 0;
-    color: var(--muted);
-}
-
-.location-map {
-    overflow: hidden;
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    background: var(--panel);
-}
-
-.location-map-tile {
-    position: relative;
-    height: 108px;
-    overflow: hidden;
-    background:
-        linear-gradient(135deg, rgba(166, 242, 197, 0.1), transparent),
-        #26362f;
-}
-
-.location-map-tile img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-.location-map-pin {
-    position: absolute;
-    z-index: 1;
-    width: 22px;
-    height: 22px;
-    border: 3px solid #fff;
-    border-radius: 50% 50% 50% 0;
-    background: #e85c49;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
-    transform: translate(-50%, -100%) rotate(-45deg);
-}
-
-.location-map-pin span {
-    position: absolute;
-    top: 5px;
-    left: 5px;
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: #fff;
-}
-
-.location-map-caption {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem;
-    padding: 0.45rem 0.6rem;
-    color: var(--muted);
-    font-size: 0.68rem;
-}
-
-.location-map-caption > span {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-}
-
-.location-map-caption a {
-    flex-shrink: 0;
-    color: var(--mint);
-    font-size: 0.62rem;
-    text-decoration: none;
-}
-
-.campground-detail-map {
-    margin-bottom: 1.5rem;
-}
-
-.campground-detail-map .location-map-tile {
-    height: 280px;
-}
-
 .campground-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -469,9 +356,6 @@ main.container {
         height: 240px;
     }
 
-    #cluster-map {
-        height: 280px;
-    }
 }
 
 @media (prefers-reduced-motion: reduce) {
