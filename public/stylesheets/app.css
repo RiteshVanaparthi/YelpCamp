@@ -275,10 +275,6 @@ main.container {
     text-decoration: none;
 }
 
-.campground-card-map {
-    margin: 0.85rem 0;
-}
-
 .campground-detail-map {
     margin-bottom: 1.5rem;
 }

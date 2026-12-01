@@ -39,20 +39,10 @@ module.exports.index = async (req, res) => {
         campground,
         image: campground.images.length
             ? campground.images[0]
-            : getLocationImages(campground.location, campground._id)[0],
-        mapPreview: getMapPreview(campground.geometry)
+            : getLocationImages(campground.location, campground._id)[0]
     }));
-    const mapFeatures = campgrounds.map(campground => ({
-        type: 'Feature',
-        geometry: campground.geometry,
-        properties: { popUpMarkup: campground.properties.popUpMarkup }
-    }));
-    const campgroundsJson = JSON.stringify({
-        type: 'FeatureCollection',
-        features: mapFeatures
-    }).replace(/</g, '\\u003c');
     res.set('Cache-Control', 'no-store');
-    res.render('campgrounds/index', { campgrounds, campgroundCards, campgroundsJson, search, sort: selectedSort })
+    res.render('campgrounds/index', { campgrounds, campgroundCards, search, sort: selectedSort })
 }
 
 module.exports.renderNewForm = (req, res) => {

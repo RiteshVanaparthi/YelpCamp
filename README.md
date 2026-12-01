@@ -11,10 +11,10 @@ YelpCamp is a full-stack campground discovery and review app built with Express,
 ## Features
 
 - Browse, search, and sort campground listings; the default discovery view shuffles results.
-- See location-aware photos and lightweight, coordinate-based map sketches for each campground.
+- See a lightweight, coordinate-based map sketch on each campground's detail page.
 - Register, sign in, and manage campground listings and reviews.
 - Upload campground photos to Cloudinary and geocode new listings with Mapbox.
-- View interactive Mapbox maps when a token is configured; local map sketches work without one.
+- View an interactive Mapbox map when a token is configured, or a local map sketch without one, on campground detail pages.
 - Use responsive pages with Helmet security headers, MongoDB-backed sessions, and input validation.
 - Check application/database availability at `GET /health`.
 
@@ -122,7 +122,7 @@ On the service's first successful deploy, the configured one-time hook runs `see
 
 ## Map and image attribution
 
-Campground cards use lightweight illustrative SVG map sketches generated from each listing's coordinates, avoiding third-party tile requests. The **Open in OpenStreetMap** link opens the exact coordinates on OpenStreetMap. Campground photos use Unsplash-hosted images. User-uploaded images are stored in the configured Cloudinary account.
+Campground detail pages use lightweight illustrative SVG map sketches generated from listing coordinates, avoiding third-party tile requests. The **Open in OpenStreetMap** link opens the exact coordinates on OpenStreetMap. Campground photos use Unsplash-hosted images. User-uploaded images are stored in the configured Cloudinary account.
 
 ## Project layout
 
