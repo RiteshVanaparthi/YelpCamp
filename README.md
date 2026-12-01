@@ -71,31 +71,10 @@ Browsing seeded listings and their location coordinates does not require Mapbox 
 | `CLOUDINARY_SECRET` | For photo uploads | Cloudinary API secret. |
 | `NODE_ENV` | No | Set to `production` when hosted. |
 
-Never commit `.env` or real credentials. Use the hosting provider's secret/environment-variable settings for deployment.
 
 ## Sample data
 
-On an empty database, seed 300 US demo campgrounds:
-
-```sh
-node seeds/index.js
-```
-
-The seed command skips a database that already contains campgrounds. To convert that specific 300-record demo dataset into 500 global demo campgrounds, run this one-time refresh:
-
-```sh
-node seeds/refreshWorldCampgrounds.js
-```
-
-**The global refresh removes 200 randomly selected unowned demo records before adding 400 global samples.** It checks that the database matches the expected 300-record starting state and skips if the refresh has already run. Do not use it to modify a database containing data you need to preserve.
-
-To refresh the generated descriptions and photos on unowned sample listings:
-
-```sh
-node seeds/refreshCampgroundContent.js
-```
-
-To add 500 global demo campgrounds to an empty database without deleting existing records:
+Add 500 global demo campgrounds to an empty database without deleting existing records:
 
 ```sh
 node seeds/seedWorldCampgrounds.js
@@ -112,8 +91,6 @@ The included [`render.yaml`](./render.yaml) configures a Render web service usin
 3. Configure Atlas network access to allow connections from the Render service, following the current guidance from both providers.
 4. After the first deploy, add `MAPBOX_TOKEN` and the `CLOUDINARY_*` variables in Render's environment settings if you want location lookup and photo uploads.
 5. Verify the deployment at `/health`; it should report a connected database.
-
-Render's [free web services](https://render.com/docs/free) spin down after 15 minutes without traffic and can take about a minute to start again. Render documents free instances as suitable for hobby projects and previews, not production applications. The app stores application data in MongoDB and uploaded photos in Cloudinary rather than relying on the web service's ephemeral local filesystem. Review [Render pricing](https://render.com/pricing) before upgrading to paid compute.
 
 On the service's first successful deploy, the configured one-time hook runs `seeds/seedWorldCampgrounds.js`. It inserts 500 global demo campgrounds only when the Atlas `campgrounds` collection is empty; if any campground documents exist, it logs that seeding was skipped and leaves them unchanged. It never runs the destructive 300-to-500 refresh against Atlas. Keep `DB_URL`, `SECRET`, and provider credentials in Render's environment settings; never commit them or send them in chat.
 
@@ -132,7 +109,3 @@ public/        Stylesheets, browser scripts, and logo assets
 seeds/         Demo data and one-time sample-data refresh scripts
 utils/         Shared helpers and error utilities
 ```
-
-## Tests
-
-Automated tests are not configured yet. The `npm test` script is currently a placeholder.
