@@ -1,5 +1,7 @@
 # YelpCamp
 
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/RiteshVanaparthi/YelpCamp)
+
 Discover memorable places to camp, share your own finds, and plan your next outdoor escape.
 
 YelpCamp is a full-stack campground discovery and review app built with Express, MongoDB, and server-rendered EJS. Browse a global directory, search and sort camps, view location previews, and contribute listings and reviews.
@@ -96,24 +98,19 @@ To refresh the generated descriptions and photos on unowned sample listings:
 node seeds/refreshCampgroundContent.js
 ```
 
-## Deployment
+## Deploy to Render
 
-YelpCamp is a long-running Node.js web app, not a static site. Deploy it to a Node-capable host and configure:
+The included [`render.yaml`](./render.yaml) configures a Render web service using the free compute plan and your existing MongoDB Atlas database:
 
-1. A reachable MongoDB database in `DB_URL`.
-2. A strong `SECRET` and `NODE_ENV=production`.
-3. `PORT` as provided by the hosting platform.
-4. Mapbox and Cloudinary credentials if users need to create geocoded listings and upload photos.
-5. HTTPS and the platform's proxy settings; the app enables Express proxy trust in production.
+1. Select **Deploy to Render** above and sign in to Render.
+2. Connect this GitHub repository and provide your Atlas connection string as `DB_URL` when prompted. Render generates `SECRET`; `NODE_ENV` is set to `production`.
+3. Configure Atlas network access to allow connections from the Render service, following the current guidance from both providers.
+4. After the first deploy, add `MAPBOX_TOKEN` and the `CLOUDINARY_*` variables in Render's environment settings if you want geocoding, interactive maps, and photo uploads.
+5. Verify the deployment at `/health`; it should report a connected database.
 
-Start the production server with:
+Render's [free web services](https://render.com/docs/free) spin down after 15 minutes without traffic and can take about a minute to start again. Render documents free instances as suitable for hobby projects and previews, not production applications. The app stores application data in MongoDB and uploaded photos in Cloudinary rather than relying on the web service's ephemeral local filesystem. Review [Render pricing](https://render.com/pricing) before upgrading to paid compute.
 
-```sh
-npm ci --omit=dev
-npm start
-```
-
-After deployment, verify `/health` reports a connected database. Database provisioning, environment secrets, and hosting costs depend on the provider; configure these in that provider's dashboard rather than committing them to GitHub.
+The service does not automatically seed or modify your Atlas database. Run the sample-data scripts only after reviewing their safeguards and confirming that the target database is safe to change. Keep `DB_URL`, `SECRET`, and provider credentials in Render's environment settings; never commit them or send them in chat.
 
 ## Map and image attribution
 
