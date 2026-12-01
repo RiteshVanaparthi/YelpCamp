@@ -144,6 +144,8 @@ app.get('/health', catchAsync(async (req, res) => {
     res.json({
         status: 'ok',
         database: 'connected',
+        databaseName: mongoose.connection.name,
+        campgroundCollection: Campground.collection.name,
         campgroundCount
     });
 }));
