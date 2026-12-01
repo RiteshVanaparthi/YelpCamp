@@ -13,13 +13,11 @@ const methodOverride = require('method-override');
 const passport = require('passport');
 const LocalStrategy = require('passport-local');
 const User = require('./models/user');
-const Campground = require('./models/campground');
 const helmet = require('helmet');
 const mongoSanitize = require('express-mongo-sanitize');
 const userRoutes = require('./routes/users');
 const campgroundRoutes = require('./routes/campgrounds');
 const reviewRoutes = require('./routes/reviews');
-const catchAsync = require('./utils/catchAsync');
 
 const MongoDBStore = require("connect-mongo")(session);
 
@@ -131,24 +129,13 @@ app.use(
 
 app.use(express.static(path.join(__dirname, 'public')))
 
-app.get('/health', catchAsync(async (req, res) => {
+app.get('/health', (req, res) => {
     const databaseConnected = mongoose.connection.readyState === 1;
-    if (!databaseConnected) {
-        return res.status(503).json({
-            status: 'unavailable',
-            database: 'disconnected'
-        });
-    }
-
-    const campgroundCount = await Campground.countDocuments();
     res.json({
-        status: 'ok',
-        database: 'connected',
-        databaseName: mongoose.connection.name,
-        campgroundCollection: Campground.collection.name,
-        campgroundCount
+        status: databaseConnected ? 'ok' : 'unavailable',
+        database: databaseConnected ? 'connected' : 'disconnected'
     });
-}));
+});
 
 app.use(session(sessionConfig));
 app.use(flash());
